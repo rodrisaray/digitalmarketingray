@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrisa Ray - Digital Marketing & Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Base Reset */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#0f0f0f;color:#fff;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+button{cursor:pointer;border:none;outline:none;}
+#particles-js{position:fixed;width:100%;height:100%;top:0;left:0;z-index:-1;}
+
+/* Containers & sections */
+.container{width:90%;max-width:1200px;margin:0 auto;padding:60px 0;opacity:0;transform:translateY(30px);transition:1s ease;}
+section{padding:80px 0;}
+h1,h2,h3{margin-bottom:20px;}
+p{margin-bottom:15px;line-height:1.6;}
+
+/* Navbar */
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:sticky;top:0;background:rgba(15,15,15,0.85);backdrop-filter:blur(5px);z-index:10;}
+nav ul{display:flex;gap:30px;}
+nav ul li a{transition:0.3s;font-weight:600;}
+nav ul li a:hover{color:#ff6ec7;}
+
+/* Hero */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.hero h1{font-size:3rem;background:linear-gradient(90deg,#ff6ec7,#42f5a1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:1.2rem;max-width:600px;margin-bottom:30px;}
+.cta-button{padding:15px 40px;font-size:1.1rem;font-weight:700;border-radius:50px;background:linear-gradient(90deg,#ff6ec7,#42f5a1);color:#fff;transition:0.3s;text-transform:uppercase;box-shadow:0 0 20px rgba(255,110,199,0.6);}
+.cta-button:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(66,245,161,0.7);}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.service-card{background:#1a1a1a;padding:30px;border-radius:20px;text-align:center;transition:0.3s;position:relative;opacity:0;transform:translateY(30px);}
+.service-card:hover{transform:translateY(-10px);box-shadow:0 10px 30px rgba(255,110,199,0.3);}
+.service-card img{width:60px;margin-bottom:20px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+
+/* Portfolio */
+.portfolio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.portfolio-item{border-radius:15px;overflow:hidden;position:relative;transition:0.3s;opacity:0;transform:translateY(30px);}
+.portfolio-item:hover img{transform:scale(1.1);}
+.portfolio-item img{transition:0.3s;}
+
+/* Testimonials & Pricing */
+.testimonial{background:#1a1a1a;padding:30px;border-radius:20px;margin-bottom:20px;opacity:0;transform:translateY(30px);}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.price-card{background:#1a1a1a;padding:30px;border-radius:20px;text-align:center;transition:0.3s;opacity:0;transform:translateY(30px);}
+.price-card:hover{transform:translateY(-10px);box-shadow:0 10px 30px rgba(66,245,161,0.4);}
+
+/* Footer & social sparkle */
+footer{padding:50px 0;text-align:center;color:#aaa;}
+.social-icons{display:flex;justify-content:center;gap:20px;margin-top:20px;}
+.social-icons a{position:relative;display:inline-block;transition:0.3s;}
+.social-icons a::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#ff6ec7;top:-5px;right:-5px;animation:twinkle 2s infinite;}
+@keyframes twinkle{0%,100%{opacity:0;}50%{opacity:1;transform:scale(1.5);}}
+
+/* Confetti */
+.confetti{position:fixed;width:10px;height:10px;background:#ff6ec7;pointer-events:none;z-index:9999;animation:fall 2s linear forwards;}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(600px) rotate(720deg);opacity:0;}}
+
+/* Responsive */
+@media(max-width:768px){.hero h1{font-size:2.5rem;}}
+</style>
+</head>
+<body>
+
+<!-- Particles background -->
+<div id="particles-js"></div>
+
+<!-- Navbar -->
+<nav>
+  <a href="#hero" style="font-weight:700;font-size:1.5rem;background:linear-gradient(90deg,#ff6ec7,#42f5a1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Rodrisa Ray</a>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="hero container fade">
+  <h1>Empower Your Digital Journey</h1>
+  <p>Learn, market, and grow online with smart strategies, fun designs, and youth-friendly guidance.</p>
+  <a href="#buy" class="cta-button" onclick="confettiBurst()">Buy eBook</a>
+</section>
+
+<!-- About Section -->
+<section id="about" class="container fade">
+  <h2>About Us</h2>
+  <p>Rodrisa Ray is a youth-focused digital marketing and learning platform combining creativity, analytics, automation, and fun tools for smart growth.</p>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="container">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="service-card fade">
+      <img src="https://img.icons8.com/ios-filled/100/42f5a1/marketing.png" alt="Marketing">
+      <h3>Digital Marketing</h3>
+      <p>Creative campaigns, SEO, social media, and youth-focused strategies.</p>
+    </div>
+    <div class="service-card fade">
+      <img src="https://img.icons8.com/ios-filled/100/42f5a1/data-configuration.png" alt="Analytics">
+      <h3>Analytics & Data</h3>
+      <p>Track growth with Google Analytics and Data Studio dashboards.</p>
+    </div>
+    <div class="service-card fade">
+      <img src="https://img.icons8.com/ios-filled/100/42f5a1/automation.png" alt="Automation">
+      <h3>Automation Tools</h3>
+      <p>Connect HubSpot, Trello, and pCloud via Zapier for smooth workflows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="container">
+  <h2>Portfolio</h2>
+  <div class="portfolio">
+    <div class="portfolio-item fade"><img src="https://via.placeholder.com/400x300" alt="Project 1"></div>
+    <div class="portfolio-item fade"><img src="https://via.placeholder.com/400x300" alt="Project 2"></div>
+    <div class="portfolio-item fade"><img src="https://via.placeholder.com/400x300" alt="Project 3"></div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="container">
+  <h2>Testimonials</h2>
+  <div class="testimonial fade">
+    <p>"Rodrisa Ray elevated my digital marketing skills. The platform is interactive and fun!"</p>
+    <strong>- Alex M.</strong>
+  </div>
+  <div class="testimonial fade">
+    <p>"Everything is integrated, easy to follow, and youth-friendly."</p>
+    <strong>- Priya S.</strong>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="container">
+  <h2>Pricing Plans</h2>
+  <div class="pricing">
+    <div class="price-card fade">
+      <h3>Starter</h3>
+      <p>$19 / month</p>
+      <p>Basic marketing tools & analytics dashboards.</p>
+      <a href="#buy" class="cta-button" onclick="confettiBurst()">Get Started</a>
+    </div>
+    <div class="price-card fade">
+      <h3>Pro</h3>
+      <p>$49 / month</p>
+      <p>Full suite: automation, analytics, portfolio showcase.</p>
+      <a href="#buy" class="cta-button" onclick="confettiBurst()">Get Started</a>
+    </div>
+    <div class="price-card fade">
+      <h3>Premium</h3>
+      <p>$99 / month</p>
+      <p>All tools plus 1-on-1 mentorship & growth strategy.</p>
+      <a href="#buy" class="cta-button" onclick="confettiBurst()">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- Buy eBook Section -->
+<section id="buy" class="hero container fade">
+  <h2>Get Your eBook Now</h2>
+  <p>Master digital marketing, analytics, and automation in a youth-friendly guide.</p>
+  <a href="YOUR_PCLOUD_PUBLIC_LINK" class="cta-button" onclick="confettiBurst(); triggerZapier();">Buy eBook</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Rodrisa Ray. All rights reserved.</p>
+  <div class="social-icons">
+    <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook.png"/></a>
+    <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png"/></a>
+    <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png"/></a>
+    <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png"/></a>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+// Particles.js background
+particlesJS("particles-js", {
+  "particles":{"number":{"value":60,"density":{"enable":true,"value_area":800}},
+  "color":{"value":"#ff6ec7"},"shape":{"type":"circle"},"opacity":{"value":0.5,"random":true},
+  "size":{"value":3,"random":true},"line_linked":{"enable":true,"distance":150,"color":"#42f5a1","opacity":0.4,"width":1},
+  "move":{"enable":true,"speed":2,"direction":"none","random":false,"straight":false,"out_mode":"out","bounce":false}},
+  "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"},"onclick":{"enable":true,"mode":"push"}},
+  "modes":{"repulse":{"distance":100},"push":{"particles_nb":4}}},"retina_detect":true
+});
+
+// GA4
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config','YOUR_GA4_MEASUREMENT_ID');
+
+// Confetti Burst
+function confettiBurst(){
+  for(let i=0;i<50;i++){
+    let c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*window.innerWidth+'px';
+    c.style.background=['#ff6ec7','#42f5a1','#fff'][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+}
+
+// Zapier Trigger
+function triggerZapier() { fetch('YOUR_ZAPIER_WEBHOOK_URL',{method:'POST'}).then(r=>console.log('Zap triggered')); }
+
+// Fade-in on scroll
+const faders = document.querySelectorAll('.fade');
+const appearOptions = {threshold:0.2};
+const appearOnScroll = new IntersectionObserver((entries, observer)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity='1';
+      entry.target.style.transform='translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+}, appearOptions);
+faders.forEach(fader=>appearOnScroll.observe(fader));
+</script>
+
+<!-- HubSpot Form Embed -->
+<script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/v2.js"></script>
+<script>
+hbspt.forms.create({portalId:"YOUR_HUBSPOT_PORTAL_ID", formId:"YOUR_HUBSPOT_FORM_ID", target:"#hubspotForm"});
+</script>
+<div id="hubspotForm"></div>
+
+<!-- Google Data Studio Embed -->
+<iframe src="YOUR_DATASOURCE_EMBED_URL" style="width:100%;height:600px;border:none;margin-top:50px;"></iframe>
+
+</body>
+</html>
